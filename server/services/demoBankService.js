@@ -48,7 +48,7 @@ export const disconnectDemoBank = (accountId, userId) =>
   BankAccount.findOneAndUpdate(
     { _id: accountId, userId },
     { $set: { status: 'disconnected' } },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
 
 export const listTransactions = (userId) =>

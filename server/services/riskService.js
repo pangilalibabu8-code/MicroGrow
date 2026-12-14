@@ -68,7 +68,7 @@ export const submitRiskAssessment = async (userId, answers) => {
         },
         $setOnInsert: { userId },
       },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+      { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
   } catch (error) {
     if (error.code !== 11000) throw error;
@@ -83,7 +83,7 @@ export const submitRiskAssessment = async (userId, answers) => {
           completedAt: new Date(),
         },
       },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
   }
 

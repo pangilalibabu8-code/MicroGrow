@@ -141,7 +141,7 @@ export const investRoundUp = async (userId, roundUpId) => {
       roundUpAmount: { $gt: toDecimal128('0.00') },
     },
     { $set: { status: 'invested', investedAt: new Date() } },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   ).populate('transactionId', 'merchant amount category transactionDate');
 
   if (roundUp) {

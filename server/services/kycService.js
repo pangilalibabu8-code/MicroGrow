@@ -58,7 +58,7 @@ export const submitKYC = async (userId, payload = {}) => {
     kyc = await KYCRecord.findOneAndUpdate(
       { _id: existingRecord._id, status: 'rejected' },
       { $set: submission },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!kyc) {
@@ -141,7 +141,7 @@ export const updateKycStatus = async ({ reviewerId, recordId, status, reviewNote
         reviewedAt: new Date(),
       },
     },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!record) {
     const existingRecord = await KYCRecord.exists({ _id: recordId });

@@ -187,7 +187,7 @@ const persistPortfolioSnapshot = async (snapshot) => {
       },
       $setOnInsert: { userId: snapshot.userId },
     },
-    { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+    { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
   );
 };
 

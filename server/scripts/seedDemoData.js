@@ -28,7 +28,7 @@ const decimal = (value) => mongoose.Types.Decimal128.fromString(String(value));
 const upsertOnInsert = (model, filter, document) => model.findOneAndUpdate(
   filter,
   { $setOnInsert: document },
-  { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+  { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
 );
 
 const demoUsers = [
@@ -85,7 +85,7 @@ const seedUser = async (fixture, passwordHash) => User.findOneAndUpdate(
     },
     $setOnInsert: { email: fixture.email, kycStatus: 'pending' },
   },
-  { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+  { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
 );
 
 const seedBank = (userId, suffix) => upsertOnInsert(BankAccount, { userId }, {
@@ -126,7 +126,7 @@ const seedMarketData = async () => {
           source: 'simulation',
         },
       },
-      { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+      { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true }
     );
   }
 };

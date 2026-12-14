@@ -51,7 +51,7 @@ export const calculateAllocation = async (userId) => {
 
   try {
     return await Allocation.findOneAndUpdate({ userId }, update, {
-      new: true,
+      returnDocument: 'after',
       upsert: true,
       runValidators: true,
       setDefaultsOnInsert: true,
@@ -59,7 +59,7 @@ export const calculateAllocation = async (userId) => {
   } catch (error) {
     if (error.code !== 11000) throw error;
     return Allocation.findOneAndUpdate({ userId }, { $set: update.$set }, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
   }
@@ -134,7 +134,7 @@ export const executeAllocation = async (userId, roundUpId) => {
         allocationExecution: execution,
       },
     },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   ).populate('transactionId', 'merchant amount category transactionDate');
 
   if (updatedRoundUp) {

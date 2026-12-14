@@ -82,7 +82,7 @@ export const markNotificationRead = (userId, notificationId) =>
   Notification.findOneAndUpdate(
     { _id: notificationId, userId },
     { $set: { isRead: true } },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
 
 export const markAllNotificationsRead = async (userId) => {
