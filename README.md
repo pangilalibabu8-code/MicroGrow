@@ -68,6 +68,12 @@ For each phase, inspect the existing code and tests, implement only that phase, 
 
 The client defaults to `http://localhost:5000/api`; set `VITE_API_URL` in `client/.env` only if the API runs elsewhere.
 
+## Render deployment
+
+The root `render.yaml` defines a free Render web service for the API and a static site for the client. In Render, create a new Blueprint from this repository and provide `MONGODB_URI` when prompted. Render generates `JWT_SECRET`; do not commit either secret.
+
+The configured service names produce `https://microgrow-api.onrender.com` and `https://microgrow-web.onrender.com`. If those names are unavailable or changed in Render, update the API URL in the client service's `VITE_API_URL` and the frontend origin in the API service's `CORS_ALLOWED_ORIGINS`, then redeploy both services.
+
 ## Notes
 
 - This project is a simulation and does not connect to real banks or execute real trades.
